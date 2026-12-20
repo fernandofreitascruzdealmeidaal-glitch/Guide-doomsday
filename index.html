@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entendendo Vingadores: Doomsday</title>
+<meta name="claude:search" content="Guia em português, sem spoilers, para entender o filme Vingadores: Doomsday. Dez partes curtas, cada uma com um vídeo animado de bolhas, linhas do tempo e nomes, e um resumo em tópicos. Visual editorial em tom creme, vinho e lilás, com abertura em pôr do sol.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<style>
+:root{
+  --wine:#421d24;--violet:#714cb6;--lilac:#d4c7ff;--lagoon:#0c4243;
+  --parch:#f2f0eb;--mist:#e3e3e2;--ink:#292827;--stone:#666;--white:#fff;
+  --font:'Inter Variable','Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--parch);color:var(--ink);font-family:var(--font);font-weight:460;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--violet);text-decoration:none;transition:text-decoration-color .2s ease}
+a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* banner */
+.banner{background:var(--wine);color:#fff;font-size:14px;padding:12px 16px;text-align:center}
+.banner b{font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(242,240,235,.72);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-bottom-color:var(--mist)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.logo span{color:var(--violet)}
+.btn-lilac{background:var(--lilac);color:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:6px 16px;font-size:14px;font-weight:500;white-space:nowrap}
+.btn-lilac:hover{text-decoration:none}
+
+/* hero */
+.hero{position:relative;min-height:640px;overflow:hidden;display:flex;align-items:center}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:72px;padding-bottom:72px}
+.hero h1{font-size:clamp(40px,7vw,64px);line-height:.96;letter-spacing:-.028em;font-weight:460;margin:0 0 20px;max-width:760px;color:#fff;text-shadow:0 1px 24px rgba(40,10,15,.35)}
+.hero p.lead{font-size:18px;max-width:520px;color:rgba(255,255,255,.92);margin:0 0 28px}
+.btn-wine{display:inline-flex;align-items:center;gap:8px;background:var(--wine);color:#fff;border-radius:16px;padding:0 20px;height:48px;font-size:16px;font-weight:460}
+.btn-wine:hover{text-decoration:none;filter:brightness(1.15)}
+.floaters{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.glass{background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 16px;max-width:240px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.glass .k{font-size:12px;color:var(--stone)}
+.glass .v{font-size:18px;font-weight:540;letter-spacing:-.008em}
+
+/* index tabs */
+.section{padding:72px 0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-bottom:8px}
+h2{font-size:clamp(32px,5vw,48px);line-height:.96;letter-spacing:-.022em;font-weight:460;margin:0 0 16px}
+.sub{color:var(--stone);max-width:620px;margin:0}
+.tabs{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--mist)}
+.tabs a{display:flex;gap:12px;align-items:baseline;padding:16px;color:var(--ink);border-right:1px solid var(--mist);border-bottom:1px solid var(--mist);font-size:15px}
+.tabs a:hover{background:var(--lilac);text-decoration:none}
+.tabs a .n{font-variant-numeric:tabular-nums;color:var(--violet);font-weight:600;font-size:13px}
+
+/* parts */
+.part{background:#fff;border-radius:16px;padding:16px;margin-top:24px;display:grid;grid-template-columns:1.35fr 1fr;gap:24px;scroll-margin-top:84px}
+.part .txt{padding:8px 8px 8px 0;display:flex;flex-direction:column}
+.part .num{display:inline-block;background:var(--lilac);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:600;align-self:flex-start;margin-bottom:12px}
+.part h3{font-size:28px;line-height:1.14;letter-spacing:-.022em;font-weight:460;margin:0 0 12px}
+.part ul{margin:0 0 16px;padding-left:18px}
+.part li{margin-bottom:8px}
+.part .where{margin-top:auto;font-size:14px;color:var(--stone);border-top:1px solid var(--mist);padding-top:12px}
+.part .where b{color:var(--ink);font-weight:600}
+@media (max-width:700px){.hero .wrap{padding-top:210px}}
+@media (max-width:820px){.part{grid-template-columns:1fr}.part .txt{padding:4px}}
+
+/* player */
+.player{position:relative;border-radius:12px;overflow:hidden;background:#1d1214;user-select:none;-webkit-user-select:none}
+.player canvas{display:block;width:100%;aspect-ratio:16/9;cursor:pointer}
+.player .ctrl{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1d1214}
+.player .pp{width:34px;height:34px;border-radius:999px;border:none;background:var(--lilac);color:var(--ink);font-size:13px;cursor:pointer;flex:none;display:grid;place-items:center}
+.player .bar{flex:1;height:6px;background:rgba(255,255,255,.15);border-radius:999px;position:relative;cursor:pointer}
+.player .fill{position:absolute;left:0;top:0;bottom:0;background:var(--lilac);border-radius:999px;width:0}
+.player .tm{color:rgba(255,255,255,.7);font-size:12px;font-variant-numeric:tabular-nums;min-width:66px;text-align:right}
+.player .cap{background:#1d1214;color:#fff;padding:2px 16px 16px;min-height:62px;font-size:16px;line-height:1.35}
+.player .big{position:absolute;left:50%;top:calc(50% - 56px);transform:translate(-50%,-50%);width:72px;height:72px;border-radius:999px;background:rgba(255,255,255,.9);display:grid;place-items:center;pointer-events:none;transition:opacity .2s}
+.player .big svg{margin-left:5px}
+.player.started .big{opacity:0}
+
+/* dark band */
+.band{background:var(--lagoon);color:#fff;padding:80px 0;margin-top:72px}
+.band .part{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.band .part .num{background:var(--lilac);color:var(--ink)}
+.band .part .where{color:rgba(255,255,255,.7);border-top-color:rgba(255,255,255,.15)}
+.band .part .where b{color:#fff}
+.band h2{color:#fff}
+.band .sub{color:rgba(255,255,255,.8)}
+
+/* watch list */
+.grad{position:relative;padding:80px 0;background:
+ radial-gradient(40% 60% at 68% 50%,rgba(113,76,182,.35),transparent 70%),
+ radial-gradient(30% 50% at 93% 50%,rgba(212,199,255,.55),transparent 70%),
+ radial-gradient(50% 40% at 50% 98%,rgba(230,150,140,.35),transparent 70%),
+ var(--parch)}
+.watch{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.watch .w{background:#fff;border-radius:16px;padding:16px}
+.watch .w b{display:block;font-size:17px;font-weight:600;margin-bottom:4px}
+.watch .w span{color:var(--stone);font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--lilac);margin-bottom:8px}
+
+footer{background:var(--wine);color:#fff;padding:64px 0}
+footer p{color:rgba(255,255,255,.7);font-size:14px;margin:6px 0;max-width:640px}
+footer .t{font-size:14px;font-weight:700;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="banner"><b>Guia sem spoilers do filme</b> — só o que acontece antes dele, explicado parte por parte.</div>
+
+<header id="hdr"><div class="wrap">
+  <div class="logo">Guia <span>Doomsday</span></div>
+  <a class="btn-lilac" href="#partes">Ver as 10 partes</a>
+</div></header>
+
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="wrap">
+    <h1>Tudo o que você precisa saber para entender Vingadores: Doomsday</h1>
+    <p class="lead">Dez vídeos curtos, um assunto por vez. Assista na ordem e chegue no cinema sabendo quem é quem, de onde cada um vem e por que todo mundo está junto.</p>
+    <a class="btn-wine" href="#p1">Começar pelo vídeo 1 <span aria-hidden="true">→</span></a>
+    <div class="floaters">
+      <div class="glass"><div class="k">Formato</div><div class="v">10 vídeos de ~25 s</div></div>
+      <div class="glass"><div class="k">Estreia no Brasil</div><div class="v">18 de dezembro de 2026</div></div>
+      <div class="glass"><div class="k">Próximo filme</div><div class="v">Guerras Secretas, 2027</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="partes"><div class="wrap">
+  <div class="eyebrow">O mapa</div>
+  <h2>As 10 partes</h2>
+  <p class="sub">Cada parte explica uma coisa só. Toque no vídeo para tocar ou pausar, e na barra para pular.</p>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="parts"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow" style="color:rgba(255,255,255,.6)">O fechamento</div>
+  <h2>Juntando tudo</h2>
+  <p class="sub">A última parte junta todas as peças: quem é o vilão e por que três universos vão se encontrar.</p>
+  <div id="partsDark"></div>
+</div></section>
+
+<section class="grad"><div class="wrap">
+  <div class="eyebrow">Se quiser ir além</div>
+  <h2>O que vale assistir antes</h2>
+  <p class="sub">Nada disso é obrigatório: os vídeos acima já resolvem. Mas, se der tempo, estes são os que mais ajudam, em ordem de importância.</p>
+  <div class="watch">
+    <div class="w"><span class="tag">Essencial</span><b>Vingadores: Ultimato (2019)</b><span>O fim dos Vingadores originais. Partes 1 e 3.</span></div>
+    <div class="w"><span class="tag">Essencial</span><b>Thunderbolts* (2025)</b><span>Nasce o segundo time de Vingadores e o Bob. Partes 4 e 5.</span></div>
+    <div class="w"><span class="tag">Essencial</span><b>Quarteto Fantástico: Primeiros Passos (2025)</b><span>A Terra-828 e o Doutor Destino. Partes 8 e 10.</span></div>
+    <div class="w"><span class="tag">Ajuda muito</span><b>Loki (série, 2 temporadas)</b><span>Multiverso e linhas do tempo. Partes 2 e 6.</span></div>
+    <div class="w"><span class="tag">Ajuda muito</span><b>Capitão América: Admirável Mundo Novo (2025)</b><span>Sam como Capitão e Torres como Falcão. Parte 3.</span></div>
+    <div class="w"><span class="tag">Se sobrar tempo</span><b>Pantera Negra: Wakanda para Sempre (2022)</b><span>Shuri, M'Baku e Namor. Parte 7.</span></div>
+    <div class="w"><span class="tag">Se sobrar tempo</span><b>X-Men (2000) e X-Men 2 (2003)</b><span>Os mutantes que voltam agora. Parte 9.</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="t">Guia Doomsday</div>
+  <p>Guia feito por fã, sem ligação com a Marvel ou a Disney. Cobre só o que acontece antes do filme — nada do enredo de Doomsday em si.</p>
+  <p>Fontes: sinopse oficial e divulgação do elenco, reunidas por Omelete, The Ringer, Inverse, ABC e outros.</p>
+</div></footer>
+
+<script>
+/* ---------- header border on scroll ---------- */
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
+
+/* ---------- palette ---------- */
+const C={wine:'#421d24',violet:'#714cb6',lilac:'#d4c7ff',lagoon:'#0c4243',parch:'#f2f0eb',gold:'#e8b56a',rose:'#e2958a',teal:'#3f9a96',white:'#ffffff',ink:'#292827'};
+const U616=C.violet, U828=C.gold, U10005=C.teal;
+
+/* ---------- helpers ---------- */
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const E=(t,a,b)=>ease(seg(t,a,b));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const FONT="'Inter Variable','Inter',system-ui,sans-serif";
+function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`}
+
+function bg(c,W,H,tint){
+  const g=c.createRadialGradient(W*.5,H*.45,50,W*.5,H*.5,W*.75);
+  g.addColorStop(0,tint||'#3a1a20');g.addColorStop(1,'#140c0e');
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+}
+function txt(c,s,x,y,o={}){
+  if((o.a??1)<=0.001)return;
+  c.save();c.globalAlpha=o.a??1;c.fillStyle=o.col||'#fff';
+  c.font=`${o.w||500} ${o.s||40}px ${FONT}`;c.textAlign=o.al||'center';c.textBaseline='middle';
+  c.fillText(s,x,y);c.restore();
+}
+function bubble(c,x,y,r,col,label,a=1,sub){
+  if(a<=0.001||r<=0)return;
+  c.save();c.globalAlpha=a;
+  const g=c.createRadialGradient(x-r*.3,y-r*.35,r*.05,x,y,r);
+  g.addColorStop(0,hexA(col,.55));g.addColorStop(.7,hexA(col,.22));g.addColorStop(1,hexA(col,.5));
+  c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+  c.lineWidth=3;c.strokeStyle=hexA(col,.95);c.stroke();
+  c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.ellipse(x-r*.4,y-r*.45,r*.18,r*.09,-.6,0,7);c.fill();
+  c.restore();
+  if(label)txt(c,label,x,y-(sub?14:0),{s:Math.max(26,Math.min(46,r*.3)),w:600,a});
+  if(sub)txt(c,sub,x,y+26,{s:24,w:460,a:a*.85});
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function pill(c,x,y,label,o={}){
+  const a=o.a??1;if(a<=0.001)return 0;
+  c.save();c.font=`${o.w||600} ${o.s||34}px ${FONT}`;
+  const w=c.measureText(label).width+(o.s||34)*1.3, h=(o.s||34)*1.75;
+  const X=o.al==='left'?x:x-w/2;
+  c.globalAlpha=a;rr(c,X,y-h/2,w,h,h/2);
+  c.fillStyle=o.fill||'rgba(255,255,255,.95)';c.fill();
+  if(o.stroke){c.lineWidth=3;c.strokeStyle=o.stroke;c.stroke()}
+  c.fillStyle=o.col||C.ink;c.textAlign='center';c.textBaseline='middle';
+  c.fillText(label,X+w/2,y+1);c.restore();return w;
+}
+function line(c,x1,y1,x2,y2,p,col,w=4,dash){
+  if(p<=0)return;c.save();c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';
+  if(dash)c.setLineDash(dash);
+  c.beginPath();c.moveTo(x1,y1);c.lineTo(lerp(x1,x2,p),lerp(y1,y2,p));c.stroke();c.restore();
+}
+function arrowHead(c,x,y,ang,col,s=18,a=1){c.save();c.globalAlpha=a;c.fillStyle=col;c.translate(x,y);c.rotate(ang);c.beginPath();c.moveTo(0,0);c.lineTo(-s,-s*.6);c.lineTo(-s,s*.6);c.closePath();c.fill();c.restore()}
+function glow(c,x,y,r,col,a){if(a<=0)return;c.save();const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hexA(col,a));g.addColorStop(1,hexA(col,0));c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()}
+function title(c,s,a){txt(c,s,640,70,{s:30,w:600,col:C.lilac,a})}
+
+/* ---------- the 10 videos ---------- */
+const VIDEOS=[
+{
+ id:1,title:'O que é Doomsday',
+ bullets:['É o <b>5º filme dos Vingadores</b>, o primeiro desde Ultimato (2019).','É a <b>parte 1 do grande final</b> da fase atual da Marvel, chamada Saga do Multiverso.','A <b>parte 2</b> é Vingadores: Guerras Secretas, em 2027.','Direção dos irmãos Russo, os mesmos de Guerra Infinita e Ultimato.'],
+ where:'<b>Base:</b> Vingadores: Ultimato.',
+ D:24,
+ caps:[[0,'Vingadores: Doomsday é o 5º filme dos Vingadores.'],[4.5,'O último foi Ultimato, lá em 2019.'],[9,'Depois dele vieram vários filmes e séries: a chamada Saga do Multiverso.'],[14,'Doomsday é a parte 1 do grande final dessa saga.'],[19,'E a parte 2, Guerras Secretas, chega em 2027.']],
+ draw(c,t,W,H){
+  bg(c,W,H);title(c,'LINHA DO TEMPO',E(t,0,1));
+  const y=380,x0=140,x1=1140;
+  line(c,x0,y,x1,y,E(t,.5,3),'rgba(255,255,255,.35)',6);
+  const pts=[[180,'2019','Ultimato',4.5,C.lilac],[470,'2021–25','Saga do',9,C.rose],[800,'18/12/2026','Doomsday',14,C.gold],[1090,'2027','Guerras',19,C.teal]];
+  pts.forEach(([x,yr,nm,st,col],i)=>{
+    const a=E(t,st-.2,st+.8);
+    if(i===1){ // many small dots = many movies
+      for(let k=0;k<9;k++){const kx=350+k*30;const ka=E(t,st+k*.15,st+k*.15+.5);c.save();c.globalAlpha=ka;c.fillStyle=col;c.beginPath();c.arc(kx,y,9,0,7);c.fill();c.restore()}
+      txt(c,yr,470,y-70,{s:30,a,col:'rgba(255,255,255,.75)'});txt(c,'Saga do',470,y+76,{s:34,w:600,a});txt(c,'Multiverso',470,y+116,{s:34,w:600,a});
+      txt(c,'(filmes e séries)',470,y+156,{s:24,w:460,a:a*.75});return;
+    }
+    const big=i===2?1+0.08*Math.sin(t*3)*seg(t,14,15):1;
+    glow(c,x,y,90*big,col,.45*a);
+    c.save();c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(x,y,(i===2?26:18)*big,0,7);c.fill();c.restore();
+    txt(c,yr,x,y-70,{s:30,a,col:'rgba(255,255,255,.75)'});
+    if(i===3){txt(c,'Guerras',x,y+76,{s:34,w:600,a});txt(c,'Secretas',x,y+116,{s:34,w:600,a})}else txt(c,nm,x,y+80,{s:i===2?42:34,w:600,a,col:i===2?C.gold:'#fff'});
+  });
+  // bracket over doomsday + secret wars
+  const b=E(t,15,16.5);
+  if(b>0){c.save();c.globalAlpha=b;c.strokeStyle=C.lilac;c.lineWidth=3;c.beginPath();c.moveTo(700,580);c.lineTo(700,610);c.lineTo(1190,610);c.lineTo(1190,580);c.stroke();c.restore();
+   txt(c,'o grande final, em 2 partes',945,650,{s:28,w:600,col:C.lilac,a:b});}
+ }
+},
+{
+ id:2,title:'Multiverso: os universos-bolha',
+ bullets:['Imagine cada universo como uma <b>bolha</b>. Existem muitas, cada uma com sua própria versão das coisas.','No filme, três bolhas importam: <b>Terra-616</b> (Vingadores), <b>Terra-828</b> (Quarteto Fantástico) e <b>Terra-10005</b> (X-Men dos filmes antigos).','Quando duas bolhas se esbarram, acontece uma <b>incursão</b>: um choque que pode destruir um dos universos.'],
+ where:'<b>Onde aparece:</b> série Loki e Doutor Estranho no Multiverso da Loucura.',
+ D:26,
+ caps:[[0,'Pense em cada universo como uma bolha.'],[4,'Existem várias bolhas, cada uma com sua versão da história.'],[9,'Três delas importam para o filme.'],[14,'Elas estão se aproximando umas das outras.'],[19.5,'Quando duas se chocam, é uma incursão: um universo pode acabar.']],
+ draw(c,t,W,H){
+  bg(c,W,H,'#241a2e');title(c,'O MULTIVERSO',E(t,0,1));
+  // one bubble
+  const one=E(t,.3,1.5);
+  const sm=E(t,4,6.5), fadeSm=1-E(t,9,10.5);
+  const rnd=[[200,200,50],[1080,180,60],[150,520,44],[1130,560,52],[420,600,40],[870,620,46],[300,360,34],[980,380,38],[640,170,36]];
+  rnd.forEach(([x,y,r],i)=>bubble(c,x,y,r*E(t,4+i*.25,5+i*.25),[C.rose,C.lilac,C.teal,C.gold][i%4],null,.7*fadeSm));
+  // three main
+  const conv=E(t,14,19), hit=seg(t,19.5,20.5);
+  const pos=[[lerp(330,520,conv),400,U616,'Terra-616','Vingadores'],[lerp(640,640,conv),lerp(390,330,conv),U828,'Terra-828','Quarteto'],[lerp(950,760,conv),400,U10005,'Terra-10005','X-Men']];
+  if(t<9){bubble(c,640,400,140*one,U616,'Nosso universo',1-E(t,8,9))}
+  else{
+   pos.forEach(([x,y,col,l,s],i)=>{const a=E(t,9+i*.8,10+i*.8);const shake=hit>0&&i!==2?Math.sin(t*60)*6*(1-seg(t,21,23)):0;bubble(c,x+shake,y,125*a,col,l,a,s)});
+  }
+  // collision flash between 616 & 828
+  const fl=Math.sin(Math.PI*seg(t,19.5,22));
+  if(fl>0){glow(c,580,365,260,'#ffffff',.6*fl);txt(c,'INCURSÃO',640,600,{s:58,w:700,col:C.rose,a:E(t,19.8,20.6)})}
+  if(t>22)txt(c,'INCURSÃO',640,600,{s:58,w:700,col:C.rose,a:1});
+ }
+},
+{
+ id:3,title:'O que mudou depois de Ultimato',
+ bullets:['<b>Tony Stark</b> (Homem de Ferro) e <b>Natasha</b> (Viúva Negra) morreram em Ultimato.','<b>Steve Rogers</b> se aposentou e passou o escudo para <b>Sam Wilson</b>, que é o <b>novo Capitão América</b>.','Com isso, <b>Joaquín Torres</b> virou o <b>novo Falcão</b>, parceiro do Sam.','<b>Thor</b> agora é pai: adotou a pequena <b>Love</b>.'],
+ where:'<b>Onde aparece:</b> Ultimato, Falcão e o Soldado Invernal, Capitão América: Admirável Mundo Novo, Thor: Amor e Trovão.',
+ D:26,
+ caps:[[0,'Ultimato terminou com perdas grandes.'],[4,'Tony Stark e Natasha morreram.'],[8.5,'Steve Rogers se aposentou e passou o escudo...'],[12.5,'...para Sam Wilson, o novo Capitão América.'],[17,'Joaquín Torres virou o novo Falcão.'],[21.5,'E Thor agora é pai: adotou a pequena Love.']],
+ draw(c,t,W,H){
+  bg(c,W,H);title(c,'DEPOIS DE ULTIMATO',E(t,0,1));
+  const ga=E(t,.5,1.5), gone=E(t,4,6);
+  pill(c,260,230,'Tony Stark',{a:ga*(1-.65*gone),s:34});pill(c,260,330,'Natasha',{a:ga*(1-.65*gone),s:34});
+  txt(c,'morreram',260,410,{s:28,col:C.rose,a:gone*(1-E(t,8,9))});
+  if(gone>0){c.save();c.globalAlpha=gone;c.strokeStyle=C.rose;c.lineWidth=4;line(c,150,230,lerp(150,370,gone),230,1,C.rose,4);line(c,170,330,lerp(170,350,gone),330,1,C.rose,4);c.restore()}
+  // Steve -> Sam shield
+  const st=E(t,8.5,9.5);pill(c,520,560,'Steve Rogers',{a:st,s:34});
+  const mv=E(t,10.5,13);
+  const sx=lerp(520,960,mv), sy=lerp(470,470,mv)-Math.sin(Math.PI*mv)*120;
+  if(st>0){c.save();c.globalAlpha=st;[44,32,20].forEach((r,i)=>{c.fillStyle=i%2?'#fff':C.violet;c.beginPath();c.arc(sx,sy,r,0,7);c.fill()});c.fillStyle='#fff';c.beginPath();c.arc(sx,sy,9,0,7);c.fill();c.restore()}
+  const sam=E(t,12.5,13.5);
+  pill(c,960,560,'Sam Wilson',{a:sam,s:34,fill:C.lilac});
+  txt(c,'novo Capitão América',960,630,{s:28,w:600,col:C.lilac,a:sam});
+  const tor=E(t,17,18);
+  pill(c,960,230,'Joaquín Torres',{a:tor,s:30});txt(c,'novo Falcão',960,290,{s:26,col:C.lilac,a:tor});
+  const th=E(t,21.5,22.5);
+  pill(c,520,230,'Thor',{a:th,s:34});line(c,520,262,520,318,E(t,22.5,23.3),'rgba(255,255,255,.6)',3);
+  pill(c,520,345,'Love (filha)',{a:E(t,23,24),s:28,fill:C.gold});
+ }
+},
+{
+ id:4,title:'Agora existem dois times de Vingadores',
+ bullets:['<b>Time 1 — Vingadores do Sam:</b> Sam (Capitão América), Falcão, Thor, Homem-Formiga e Shang-Chi.','<b>Time 2 — Novos Vingadores:</b> Yelena (liderança), Bucky (Soldado Invernal), John Walker (Agente Americano), Guardião Vermelho, Fantasma e Bob.','O time 2 eram os <b>Thunderbolts</b>, um grupo de ex-vilões e agentes que acabou virando "Vingadores".','Os dois times disputam o mesmo nome — e isso gera atrito.'],
+ where:'<b>Onde aparece:</b> Thunderbolts* (inclusive a cena pós-créditos).',
+ D:26,
+ caps:[[0,'Hoje existem dois times usando o nome Vingadores.'],[4,'De um lado, o time do Sam, o novo Capitão América.'],[10,'Do outro, os Novos Vingadores, liderados por Yelena.'],[16,'Eles eram os Thunderbolts: ex-vilões e agentes do governo.'],[21,'Dois times com o mesmo nome... dá briga.']],
+ draw(c,t,W,H){
+  bg(c,W,H);title(c,'DOIS TIMES',E(t,0,1));
+  const L=['Sam · Capitão América','Falcão','Thor','Homem-Formiga','Shang-Chi'];
+  const R=['Yelena (líder)','Bucky','John Walker','Guardião Vermelho','Fantasma','Bob'];
+  const la=E(t,4,5);
+  txt(c,'Vingadores do Sam',330,150,{s:36,w:600,col:C.lilac,a:la});
+  L.forEach((n,i)=>pill(c,330,225+i*80,n,{a:E(t,4.6+i*.5,5.3+i*.5),s:28}));
+  const ra=E(t,10,11);
+  txt(c,'Novos Vingadores',950,150,{s:36,w:600,col:C.gold,a:ra});
+  R.forEach((n,i)=>pill(c,950,215+i*72,n,{a:E(t,10.6+i*.45,11.3+i*.45),s:26,fill:i===0?C.gold:'rgba(255,255,255,.95)'}));
+  const th=E(t,16,17)*(1-E(t,20.5,21.2));
+  txt(c,'antes: Thunderbolts',950,680,{s:26,col:'rgba(255,255,255,.75)',a:th});
+  const f=E(t,21,22.5);
+  if(f>0){
+   const z=Math.sin(t*14)*8;
+   c.save();c.globalAlpha=f;c.strokeStyle=C.rose;c.lineWidth=6;c.lineJoin='round';c.beginPath();
+   c.moveTo(600,360);c.lineTo(625,330+z);c.lineTo(650,390-z);c.lineTo(680,350+z);c.stroke();c.restore();
+   pill(c,640,470,'"Vingadores" ×2',{a:f,s:30,fill:C.rose,col:'#fff'});
+  }
+ }
+},
+{
+ id:5,title:'Bob: o herói que tem medo de si mesmo',
+ bullets:['<b>Bob (Robert Reynolds)</b> faz parte dos Novos Vingadores e tem poderes enormes: é o <b>Sentinela</b>.','Dentro dele existe um lado sombrio e perigoso, o <b>Vácuo</b>.','Bob <b>não consegue controlar</b> quando o Vácuo aparece — por isso tem medo de usar os próprios poderes.'],
+ where:'<b>Onde aparece:</b> Thunderbolts*.',
+ D:20,
+ caps:[[0,'Bob é dos Novos Vingadores e tem poderes enormes.'],[4.5,'Esse lado brilhante dele se chama Sentinela.'],[8.5,'Mas dentro dele existe outro lado: o Vácuo.'],[13,'Bob não controla quando o Vácuo aparece.'],[16.5,'Por isso, ele tem medo de usar os poderes.']],
+ draw(c,t,W,H){
+  bg(c,W,H,'#2a2116');title(c,'BOB',E(t,0,1));
+  const x=640,y=380,R=170;
+  const a=E(t,.5,2);
+  glow(c,x,y,380,C.gold,.55*a*(1-.6*E(t,8.5,12)));
+  c.save();c.globalAlpha=a;c.fillStyle=C.gold;c.beginPath();c.arc(x,y,R,0,7);c.fill();c.restore();
+  // void spreading
+  const v=E(t,8.5,12)*(1-.55*E(t,13,14.5)+.55*E(t,14.5,16)*Math.abs(Math.sin(t*2.2)));
+  if(v>0){c.save();c.beginPath();c.arc(x,y,R,0,7);c.clip();
+    c.fillStyle='#0b0708';
+    for(let k=0;k<7;k++){const ang=k*0.9+t*.4;const rr2=R*1.3*v;c.beginPath();c.arc(x+Math.cos(ang)*R*.5*(1-v),y+Math.sin(ang)*R*.5*(1-v),rr2*(.55+.1*Math.sin(t*3+k)),0,7);c.fill()}
+    c.restore();
+    c.save();c.globalAlpha=v;c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=3;c.beginPath();c.arc(x,y,R,0,7);c.stroke();c.restore();}
+  txt(c,'Sentinela',x-330,y,{s:40,w:600,col:C.gold,a:E(t,4.5,5.5)});
+  txt(c,'Vácuo',x+320,y,{s:40,w:600,col:'#cfcfcf',a:E(t,8.5,9.5)});
+  const q=E(t,13,14);
+  txt(c,'?',x,y-R-40,{s:60,w:700,col:'#fff',a:q});
+ }
+},
+{
+ id:6,title:'Loki e as linhas do tempo',
+ bullets:['Em Ultimato, uma versão do <b>Loki</b> (irmão do Thor) fugiu com o Tesseract.','Ele foi capturado pela <b>AVT</b>, a organização que vigia as linhas do tempo.','As linhas do tempo começaram a se partir e se multiplicar. No final da série, Loki vira o <b>Deus das Histórias</b> e passa a segurá-las todas — protegendo o multiverso.'],
+ where:'<b>Onde aparece:</b> série Loki, temporadas 1 e 2.',
+ D:24,
+ caps:[[0,'Loki, o irmão do Thor, fugiu com o Tesseract em Ultimato.'],[5,'Ele foi parar na AVT, que vigia as linhas do tempo.'],[9.5,'As linhas começaram a se partir e se espalhar sem controle.'],[14.5,'Loki virou o Deus das Histórias e passou a segurar todas elas.'],[19.5,'É ele quem mantém o multiverso de pé.']],
+ draw(c,t,W,H){
+  bg(c,W,H,'#13241c');title(c,'LINHAS DO TEMPO',E(t,0,1));
+  const n=9, cx=640, cy=430;
+  const branch=E(t,9.5,13), gather=E(t,14.5,18);
+  for(let i=0;i<n;i++){
+   const k=(i-(n-1)/2);
+   const spread=branch*(1-gather);
+   const grow=E(t,5+i*.1,8);
+   c.save();c.strokeStyle=hexA(i%2?C.teal:C.lilac,.85);c.lineWidth=5;c.lineCap='round';c.beginPath();
+   if(gather<=0){
+    // horizontal timelines that fray
+    const y0=cy+k*8;c.moveTo(120,cy);
+    const midX=lerp(120,560,grow);c.lineTo(midX,cy+k*2);
+    if(grow>=1){const ex=lerp(560,1160,branch>0?1:grow);const wob=Math.sin(t*3+i)*20*branch;c.bezierCurveTo(700,cy+k*10*spread,900,cy+k*60*spread+wob,ex,cy+k*70*spread+wob)}
+   } else {
+    // become a tree rising from Loki point
+    const bx=cx, by=650;const tx=lerp(1160,cx+k*110,gather), ty=lerp(cy+k*70,200+Math.abs(k)*30,gather);
+    c.moveTo(lerp(120,bx,gather),lerp(cy,by,gather));
+    c.bezierCurveTo(bx,lerp(cy,480,gather),lerp(900,cx+k*40,gather),lerp(cy+k*50,330,gather),tx,ty);
+   }
+   c.stroke();c.restore();
+  }
+  const la=E(t,14.5,15.5);
+  glow(c,640,650,140,C.gold,.6*la);
+  pill(c,640,650,'Loki',{a:la,s:34,fill:C.gold});
+  pill(c,200,180,'Tesseract',{a:E(t,.5,1.5)*(1-E(t,5,6)),s:28,fill:C.lilac});
+  pill(c,640,170,'AVT',{a:E(t,5,6)*(1-E(t,9,10)),s:30});
+  txt(c,'Deus das Histórias',640,125,{s:34,w:600,col:C.gold,a:E(t,16,17)});
+ }
+},
+{
+ id:7,title:'Wakanda e o reino submarino',
+ bullets:['Depois da morte de T\'Challa, a irmã dele, <b>Shuri</b>, virou a nova <b>Pantera Negra</b>.','<b>M\'Baku</b> virou o rei de Wakanda.','<b>Namor</b> governa <b>Talokan</b>, um reino debaixo do mar. Os dois povos fizeram um acordo, mas a relação continua tensa.'],
+ where:'<b>Onde aparece:</b> Pantera Negra: Wakanda para Sempre.',
+ D:20,
+ caps:[[0,'Wakanda também está no filme.'],[3.5,'Shuri, irmã de T\'Challa, é a nova Pantera Negra.'],[7.5,'M\'Baku agora é o rei.'],[11,'Do outro lado está Namor, que governa Talokan, um reino debaixo do mar.'],[15.5,'Os dois têm um acordo... mas é frágil.']],
+ draw(c,t,W,H){
+  bg(c,W,H);title(c,'WAKANDA × TALOKAN',E(t,0,1));
+  const wa=E(t,.3,1.5);
+  bubble(c,340,380,170*wa,C.violet,'Wakanda',wa);
+  pill(c,340,610,'Shuri · Pantera Negra',{a:E(t,3.5,4.5),s:28,fill:C.lilac});
+  pill(c,340,680,'M\'Baku · rei',{a:E(t,7.5,8.5),s:28});
+  const ta=E(t,11,12.5);
+  // water waves
+  if(ta>0){c.save();c.globalAlpha=ta*.6;c.strokeStyle=C.teal;c.lineWidth=3;for(let w=0;w<3;w++){c.beginPath();for(let x=780;x<=1140;x+=10){const y=230+w*18+Math.sin(x*.03+t*2+w)*8;x===780?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}c.restore()}
+  bubble(c,950,400,150*ta,C.teal,'Talokan',ta,'no fundo do mar');
+  pill(c,950,610,'Namor · governante',{a:E(t,12,13),s:28});
+  const d=E(t,15.5,17);
+  if(d>0){const j=Math.sin(t*10)*3;line(c,520,380+j,790,390-j,d,C.gold,5,[18,14]);pill(c,655,300,'acordo frágil',{a:d,s:26,fill:C.gold})}
+ }
+},
+{
+ id:8,title:'O Quarteto Fantástico vem de outro universo',
+ bullets:['O <b>Quarteto Fantástico</b> vive na <b>Terra-828</b>, um mundo com cara de anos 60, diferente do nosso.','O time: <b>Reed Richards</b> (estica o corpo), <b>Sue Storm</b> (fica invisível e cria campos de força), <b>Johnny Storm</b> (Tocha Humana, irmão da Sue) e <b>Ben Grimm</b> (o Coisa).','Reed e Sue têm um filho, <b>Franklin</b>, que nasceu com poderes.','Na cena pós-créditos de <b>Thunderbolts*</b>, a nave do Quarteto aparece na nossa Terra, 14 meses depois. O trailer mostra o <b>Thor</b> junto com eles.'],
+ where:'<b>Onde aparece:</b> Quarteto Fantástico: Primeiros Passos e a cena pós-créditos de Thunderbolts*.',
+ D:26,
+ caps:[[0,'O Quarteto Fantástico não é do nosso universo.'],[3.5,'Eles vivem na Terra-828, um mundo com cara de anos 60.'],[8,'O time: Reed, Sue, Johnny e Ben.'],[13,'Reed e Sue têm um filho, Franklin, que nasceu com poderes.'],[17.5,'Na pós-créditos de Thunderbolts, a nave deles chega na nossa Terra.'],[22.5,'E o trailer mostra o Thor viajando com eles.']],
+ draw(c,t,W,H){
+  bg(c,W,H,'#2b2015');title(c,'TERRA-828',E(t,0,1));
+  const move=E(t,17,18.5);
+  const bx=lerp(560,330,move), br=lerp(190,150,move);
+  const a=E(t,.3,1.5);
+  bubble(c,bx,390,br*a,U828,'Terra-828',a,'anos 60');
+  const members=[['Reed',-1,-1],['Sue',1,-1],['Johnny',-1,1],['Ben',1,1]];
+  const ma=1-E(t,17,17.5);
+  members.forEach(([n,sx,sy],i)=>pill(c,bx+sx*270,390+sy*150,n,{a:E(t,8+i*.6,8.8+i*.6)*ma,s:30}));
+  const fa=E(t,13,14)*ma;
+  if(fa>0){glow(c,bx,390+br+55,90,C.gold,.6*fa);pill(c,bx,390+br+55,'Franklin ✦',{a:fa,s:28,fill:C.gold})}
+  // 616 bubble and ship
+  const e616=E(t,17.5,18.5);
+  bubble(c,980,390,150*e616,U616,'Terra-616',e616,'nossa Terra');
+  if(t>18.5){
+   const p=E(t,18.5,21.5);
+   const sx2=lerp(470,850,p), sy2=390-Math.sin(Math.PI*p)*160;
+   c.save();c.setLineDash([10,12]);c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=3;c.beginPath();
+   for(let q=0;q<=p;q+=.02){const X=lerp(470,850,q),Y=390-Math.sin(Math.PI*q)*160;q===0?c.moveTo(X,Y):c.lineTo(X,Y)}c.stroke();c.restore();
+   glow(c,sx2,sy2,60,'#ffffff',.7);c.save();c.fillStyle='#fff';c.beginPath();c.arc(sx2,sy2,12,0,7);c.fill();c.restore();
+   txt(c,'nave do Quarteto',sx2,sy2-44,{s:24,a:1-E(t,21.5,22.5)});
+  }
+  const th=E(t,22.5,23.5);
+  if(th>0){pill(c,660,600,'Quarteto + Thor',{a:th,s:30,fill:C.lilac})}
+ }
+},
+{
+ id:9,title:'Os X-Men dos filmes antigos voltaram',
+ bullets:['Os <b>X-Men</b> são <b>mutantes</b>: pessoas que já nascem com poderes.','Os que aparecem vêm do universo dos <b>filmes X-Men dos anos 2000</b> (Terra-10005), com os mesmos atores.','Estão lá: <b>Professor Xavier</b>, <b>Magneto</b>, <b>Ciclope</b>, <b>Mística</b>, <b>Noturno</b> e <b>Fera</b>. O <b>Gambit</b> estreou em Deadpool & Wolverine.','Não é preciso ter visto os filmes antigos para acompanhar.'],
+ where:'<b>Onde aparece:</b> X-Men (2000), X-Men 2 (2003) e Deadpool & Wolverine.',
+ D:22,
+ caps:[[0,'Os X-Men são mutantes: já nascem com poderes.'],[4,'Os do filme vêm de outro universo: o dos filmes X-Men dos anos 2000.'],[9,'É a Terra-10005, com os mesmos atores daquela época.'],[13,'Xavier, Magneto, Ciclope, Mística, Noturno, Fera e Gambit.'],[18,'Não precisa ter visto os filmes antigos para entender.']],
+ draw(c,t,W,H){
+  bg(c,W,H,'#122624');title(c,'TERRA-10005',E(t,0,1));
+  const a=E(t,4,5.5);
+  bubble(c,640,380,170*a,U10005,'Terra-10005',a,'filmes de 2000');
+  if(t<4.5){ // DNA-like: mutation symbol (X)
+   const xa=E(t,.3,1.2)*(1-E(t,3.5,4.5));
+   c.save();c.globalAlpha=xa;c.strokeStyle=C.lilac;c.lineWidth=22;c.lineCap='round';c.beginPath();c.moveTo(560,300);c.lineTo(720,460);c.moveTo(720,300);c.lineTo(560,460);c.stroke();c.restore();
+   txt(c,'mutantes',640,560,{s:36,w:600,a:xa,col:C.lilac});
+  }
+  const names=['Xavier','Magneto','Ciclope','Mística','Noturno','Fera','Gambit'];
+  names.forEach((n,i)=>{const ang=-Math.PI/2+i*2*Math.PI/names.length;const x=640+Math.cos(ang)*360,y=380+Math.sin(ang)*250;pill(c,x,y,n,{a:E(t,13+i*.4,13.6+i*.4),s:28})});
+  const ok=E(t,18,19);
+  if(ok>0)pill(c,640,690,'✓ sem dever de casa',{a:ok,s:26,fill:C.lilac});
+ }
+},
+{
+ id:10,title:'O vilão e o grande choque',
+ dark:true,
+ bullets:['O vilão é o <b>Doutor Destino</b>, vivido por <b>Robert Downey Jr.</b> — o mesmo ator do Homem de Ferro, mas aqui é <b>outro personagem</b>.','Ele aparece na <b>Terra-828</b>: na cena pós-créditos de Primeiros Passos, ele surge perto do pequeno <b>Franklin</b>.','A sinopse oficial fala em heróis de <b>três universos</b> em rota de colisão contra uma ameaça nunca vista.','Ou seja: Vingadores, Novos Vingadores, Wakanda, Quarteto e X-Men vão ter que lutar <b>juntos</b>.'],
+ where:'<b>Onde aparece:</b> cena pós-créditos de Quarteto Fantástico: Primeiros Passos.',
+ D:24,
+ caps:[[0,'O vilão de Doomsday é o Doutor Destino.'],[4,'Quem faz é Robert Downey Jr., o ator do Homem de Ferro. Mas é outro personagem.'],[9.5,'Ele aparece na Terra-828, perto do pequeno Franklin.'],[14,'Os três universos entram em rota de colisão.'],[19,'Heróis de três mundos vão ter que lutar juntos.']],
+ draw(c,t,W,H){
+  bg(c,W,H,'#0a2a2b');title(c,'O GRANDE CHOQUE',E(t,0,1));
+  const conv=E(t,14,18.5);
+  const B=[[lerp(250,400,conv),lerp(470,440,conv),U616,'616'],[640,lerp(220,215,conv),U828,'828'],[lerp(1030,880,conv),lerp(470,440,conv),U10005,'10005']];
+  const ba=E(t,9.5,11);
+  B.forEach(([x,y,col,l],i)=>bubble(c,x,y,110*E(t,9.5+i*.4,10.5+i*.4),col,'Terra-'+l,ba));
+  // villain name ring (no character depiction)
+  const va=E(t,.5,1.8)*(1-.75*E(t,9,10.5)+.75*E(t,18,19.5));
+  const cx=640,cy=t<18?390:lerp(390,450,E(t,18,19));
+  const pul=1+.06*Math.sin(t*2.5);
+  glow(c,cx,cy,230*pul,C.gold,.4*va);
+  c.save();c.globalAlpha=va;c.strokeStyle=C.gold;c.lineWidth=4;c.beginPath();c.arc(cx,cy,130*pul,0,7);c.stroke();c.restore();
+  txt(c,'DOUTOR',cx,cy-22,{s:40,w:700,col:'#fff',a:va});txt(c,'DESTINO',cx,cy+26,{s:40,w:700,col:'#fff',a:va});
+  const rdj=E(t,4,5)*(1-E(t,9,9.8));
+  pill(c,640,640,'Robert Downey Jr.',{a:rdj,s:30,fill:C.lilac});
+  // Franklin near 828
+  const fr=E(t,10.5,11.5)*(1-E(t,14,15));
+  if(fr>0){pill(c,860,220,'Franklin ✦',{a:fr,s:26,fill:C.gold});line(c,760,225,800,222,fr,C.gold,3)}
+  // heroes together
+  const j=E(t,19,20.5);
+  if(j>0){['Vingadores','Novos Vingadores','Wakanda','Quarteto','X-Men'].forEach((n,i)=>pill(c,150+i*245,665,n,{a:E(t,19+i*.3,19.8+i*.3),s:24,fill:i%2?C.lilac:'#fff'}))}
+ }
+}
+];
+
+/* ---------- build parts ---------- */
+const playIcon='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#292827"/></svg>';
+const tabs=document.getElementById('tabs');
+const players=[];
+VIDEOS.forEach(v=>{
+  const a=document.createElement('a');a.href='#p'+v.id;a.innerHTML=`<span class="n">${String(v.id).padStart(2,'0')}</span><span>${v.title}</span>`;tabs.appendChild(a);
+  const el=document.createElement('article');el.className='part';el.id='p'+v.id;
+  el.innerHTML=`<div class="player"><canvas width="1280" height="720"></canvas><div class="big">${playIcon}</div>
+    <div class="cap"></div>
+    <div class="ctrl"><button class="pp" aria-label="Tocar">▶</button><div class="bar"><div class="fill"></div></div><div class="tm">0:00 / 0:${String(v.D).padStart(2,'0')}</div></div></div>
+    <div class="txt"><span class="num">Parte ${v.id} de 10</span><h3>${v.title}</h3><ul>${v.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+    <div class="where">${v.where}${v.id<10?` &nbsp;·&nbsp; <a href="#p${v.id+1}">Próxima parte →</a>`:''}</div></div>`;
+  (v.dark?document.getElementById('partsDark'):document.getElementById('parts')).appendChild(el);
+  players.push(makePlayer(el.querySelector('.player'),v));
+});
+
+function makePlayer(root,v){
+  const cv=root.querySelector('canvas'),c=cv.getContext('2d');
+  const cap=root.querySelector('.cap'),fill=root.querySelector('.fill'),tm=root.querySelector('.tm'),pp=root.querySelector('.pp'),bar=root.querySelector('.bar');
+  let t=0,playing=false,last=0,raf=0;
+  const fmt=s=>`0:${String(Math.floor(s)).padStart(2,'0')}`;
+  function render(){
+    c.save();v.draw(c,t,1280,720);c.restore();
+    let cur='';for(const [at,s] of v.caps) if(t>=at) cur=s;
+    if(cap.textContent!==cur)cap.textContent=cur;
+    fill.style.width=(t/v.D*100)+'%';tm.textContent=`${fmt(t)} / ${fmt(v.D)}`;
+  }
+  function loop(now){
+    if(!playing)return;
+    t+=Math.min(.1,(now-last)/1000);last=now;
+    if(t>=v.D){t=v.D;render();pause();pp.textContent='↺';return}
+    render();raf=requestAnimationFrame(loop);
+  }
+  function play(){players.forEach(p=>p!==api&&p.pause());root.classList.add('started');if(t>=v.D)t=0;playing=true;root.classList.add('playing');pp.textContent='❚❚';last=performance.now();raf=requestAnimationFrame(loop)}
+  function pause(){playing=false;cancelAnimationFrame(raf);root.classList.remove('playing');if(t<v.D)pp.textContent='▶'}
+  const toggle=()=>playing?pause():play();
+  cv.addEventListener('click',toggle);pp.addEventListener('click',toggle);
+  bar.addEventListener('click',e=>{const r=bar.getBoundingClientRect();t=clamp((e.clientX-r.left)/r.width)*v.D;render();if(!playing&&t<v.D)pp.textContent='▶'});
+  // poster frame
+  t=Math.min(v.D*.82,v.D-1);render();t=0;cap.textContent='Toque para assistir';fill.style.width='0%';tm.textContent=`0:00 / ${fmt(v.D)}`;
+  const api={pause,play,seek:x=>{t=x;render()}};
+  return api;
+}
+
+/* ---------- hero animation ---------- */
+const hc=document.getElementById('heroCanvas'),hx=hc.getContext('2d');
+function heroSize(){const r=hc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);hc.width=r.width*d;hc.height=r.height*d;hx.setTransform(d,0,0,d,0,0)}
+heroSize();addEventListener('resize',heroSize);
+let ht0=performance.now();
+function hero(now){
+  const t=(now-ht0)/1000, W=hc.clientWidth, H=hc.clientHeight;
+  const g=hx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#3b1a24');g.addColorStop(.45,'#8a4a45');g.addColorStop(.8,'#d8956a');g.addColorStop(1,'#efc28c');
+  hx.fillStyle=g;hx.fillRect(0,0,W,H);
+  const sun=hx.createRadialGradient(W*.72,H*.78,10,W*.72,H*.78,W*.5);sun.addColorStop(0,'rgba(255,220,160,.7)');sun.addColorStop(1,'rgba(255,220,160,0)');hx.fillStyle=sun;hx.fillRect(0,0,W,H);
+  const k=(Math.sin(t*.25)+1)/2; // drift together and apart
+  const s=Math.min(W,H);
+  const mob=W<700;const bx=W*(mob?.62:.74), by=mob?120:H*.45;
+  const R=mob?52:s*.17;
+  const B=[[bx-R*1.25*(1-.35*k),by+R*.55,U616],[bx,by-R*.75*(1-.3*k),U828],[bx+R*1.25*(1-.35*k),by+R*.55,U10005]];
+  B.forEach(([x,y,col],i)=>{
+    const r=R*(1+.03*Math.sin(t*1.3+i));
+    const gg=hx.createRadialGradient(x-r*.3,y-r*.35,r*.05,x,y,r);
+    gg.addColorStop(0,hexA(col,.5));gg.addColorStop(.7,hexA(col,.18));gg.addColorStop(1,hexA(col,.55));
+    hx.fillStyle=gg;hx.beginPath();hx.arc(x,y,r,0,7);hx.fill();
+    hx.lineWidth=2;hx.strokeStyle=hexA('#ffffff',.55);hx.stroke();
+    hx.fillStyle='rgba(255,255,255,.4)';hx.beginPath();hx.ellipse(x-r*.4,y-r*.45,r*.17,r*.08,-.6,0,7);hx.fill();
+  });
+  const fl=Math.pow(k,6);
+  if(fl>.01){const gl=hx.createRadialGradient(bx,by,0,bx,by,R*1.4);gl.addColorStop(0,`rgba(255,255,255,${.55*fl})`);gl.addColorStop(1,'rgba(255,255,255,0)');hx.fillStyle=gl;hx.fillRect(0,0,W,H)}
+  // darken left for text legibility
+  const sh=hx.createLinearGradient(0,0,W,0);sh.addColorStop(0,'rgba(40,14,20,.55)');sh.addColorStop(.6,'rgba(40,14,20,0)');hx.fillStyle=sh;hx.fillRect(0,0,W,H);
+  requestAnimationFrame(hero);
+}
+requestAnimationFrame(hero);
+</script>
+</body>
+</html>
